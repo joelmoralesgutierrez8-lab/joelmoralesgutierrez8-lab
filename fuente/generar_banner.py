@@ -86,8 +86,7 @@ def svg(tema, focos, negra, media, t=None):
 .p1{{animation-delay:-{ciclo*.75:g}s}}.p2{{animation-delay:-{ciclo*.5:g}s}}.p3{{animation-delay:-{ciclo*.25:g}s}}
 .b{{animation:paso {ciclo/2:g}s linear infinite}}
 .s{{animation:flota 2.4s linear infinite}}
-""" + "".join(f"@keyframes c{k}{{0%,{k*20+9.99:g}%{{visibility:hidden}}{k*20+10}%,to{{visibility:visible}}}}.c{k}{{animation:c{k} 3.6s linear infinite}}\n" for k in range(4)) + f"""@media (prefers-reduced-motion:reduce){{.m,.p,.b,.s,.c0,.c1,.c2,.c3{{animation:none}}.m{{transform:translateX(-{INI*VEL:g}px)}}.p0{{visibility:visible}}}}
-"""
+""" + "".join(f"@keyframes c{k}{{0%,{k*20+9.99:g}%{{visibility:hidden}}{k*20+10}%,to{{visibility:visible}}}}.c{k}{{animation:c{k} 3.6s linear infinite}}\n" for k in range(4))
         mueve = lambda s: f'<g class="m">{s}</g>'
         piernas = "".join(f'<g class="p p{i}">{q}</g>' for i, q in enumerate(cuadros))
         celdas = "".join(f'<path class="c{k}" fill="{c["azul"]}" d="{d}"/>' for k, d in enumerate(niveles))

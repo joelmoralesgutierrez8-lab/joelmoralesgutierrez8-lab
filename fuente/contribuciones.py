@@ -115,7 +115,6 @@ def svg(tema, usuario, datos, t=None):
         for k, a in enumerate(cargas):
             css.append(f"@keyframes c{k}{{0%,{pct(a)}%{{visibility:hidden}}{pct(a + .02)}%,to{{visibility:visible}}}}.c{k}{{animation-name:c{k}}}")
         quieto = lugar(20, 3)
-        css.append(f"@media (prefers-reduced-motion:reduce){{.z,.r,.p,.b{{animation:none}}.p0{{visibility:visible}}text.z{{opacity:0}}.r{{transform:translate({quieto[0]:g}px,{quieto[1]:g}px)}}}}")
         piernas = "".join(f'<g class="p p{i}">{q}</g>' for i, q in enumerate(cuadros))
         carga = "".join(f'<path class="z c{k}" fill="{c["azul"]}" d="{niveles[k]}"/>' for k in range(len(cargas)))
         mueve, trota = f' transform="translate({quieto[0]:g} {quieto[1]:g})"', ""
