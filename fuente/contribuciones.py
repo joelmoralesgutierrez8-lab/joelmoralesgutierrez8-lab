@@ -93,12 +93,12 @@ def svg(tema, usuario, datos, t=None):
     for i, k in enumerate(orden):
         a, (_, n, nivel) = come[k], g[k]
         x, y = pos(*k); fin = a + 0.9 * VEL
-        aviso = f'x="{x + LADO + 6}" y="{y - 14}"'
+        aviso = f'x="{x + LADO + 6}" y="{y - 14}"' if x < W - 80 else f'x="{x + LADO}" y="{y - 14}" text-anchor="end"'
         if t is None:
             css.append(f"@keyframes e{i}{{0%,{pct(a)}%{{visibility:visible}}{pct(a + .02)}%,to{{visibility:hidden}}}}.e{i}{{animation-name:e{i}}}")
             css.append(f"@keyframes a{i}{{0%,{pct(a)}%{{opacity:0;transform:translateY(0)}}{pct(a + .3)}%{{opacity:1}}{pct(a + (fin - a) * .6)}%{{opacity:1}}{pct(min(fin, largo))}%,to{{opacity:0;transform:translateY(-16px)}}}}.a{i}{{animation-name:a{i}}}")
             comida += f'<path class="z e{i}" fill="{niv[max(nivel, 1)]}" d="{cuadro(*k)}"/>'
-            avisos += f'<text class="z a{i}" {aviso}>+{n}</text>'
+            avisos += f'<text class="z a{i}" opacity="0" {aviso}>+{n}</text>'
         else:
             s = t % dur * VEL
             if s <= a: comida += f'<path fill="{niv[max(nivel, 1)]}" d="{cuadro(*k)}"/>'
@@ -118,7 +118,7 @@ def svg(tema, usuario, datos, t=None):
         css.append(f"@media (prefers-reduced-motion:reduce){{.z,.r,.p,.b{{animation:none}}.p0{{visibility:visible}}text.z{{opacity:0}}.r{{transform:translate({quieto[0]:g}px,{quieto[1]:g}px)}}}}")
         piernas = "".join(f'<g class="p p{i}">{q}</g>' for i, q in enumerate(cuadros))
         carga = "".join(f'<path class="z c{k}" fill="{c["azul"]}" d="{niveles[k]}"/>' for k in range(len(cargas)))
-        mueve = trota = ""
+        mueve, trota = f' transform="translate({quieto[0]:g} {quieto[1]:g})"', ""
     else:
         s = t % dur * VEL
         for (k0, r0, a0), (k1, r1, a1) in zip(pts, pts[1:]):
