@@ -1,0 +1,29 @@
+name: Actualizar contribuciones
+
+on:
+  schedule:
+    - cron: "23 6 * * *"   # todos los días, 00:23 en Ciudad de México
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["fuente/**", ".github/workflows/contribuciones.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  dibujar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: python3 fuente/contribuciones.py "$GITHUB_REPOSITORY_OWNER" assets
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet && exit 0
+          git commit -m "Actualiza las contribuciones"
+          git pull --rebase origin main
+          git push
