@@ -53,7 +53,7 @@ def svg(tema, focos, negra, media, t=None):
     n = len(focos); ancho = n * MES; dur = ancho / VEL
     vueltas = n + W // MES + 2
     tope = max(focos)
-    INI = 32.6                                          # segundo en el que arranca la escena
+    INI = 32.15                                         # segundo en el que arranca la escena
 
     barras = "".join(
         f"M{i*MES} {SUELO}v-{h}h{MES-3}v{h}z" for i in range(vueltas)
