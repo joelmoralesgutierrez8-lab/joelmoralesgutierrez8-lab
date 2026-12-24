@@ -3,7 +3,7 @@
   <img src="https://raw.githubusercontent.com/joelmoralesgutierrez8-lab/joelmoralesgutierrez8-lab/main/assets/banner-claro.svg?v=2" alt="Joel Morales Gutiérrez, Ciencia de datos en el IPN, Puebla. Un burro en pixel art camina sobre los focos de calor que hubo cada mes en México mientras un satélite los mide." width="100%">
 </picture>
 
-<sub>Las barras del banner son reales: focos de calor por mes en México, de 2001 a 2025. El burro lleva una batería por el otro proyecto.</sub>
+<sub>.</sub>
 
 Limpio datos, los analizo y pruebo cada pronóstico antes de entregarlo. Busco beca o prácticas por las tardes o con horario flexible, en Puebla o en línea.
 
