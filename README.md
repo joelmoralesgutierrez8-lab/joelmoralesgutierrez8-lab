@@ -7,7 +7,6 @@
 
 - **Claude:** `@joelmoralesgutierrez`
 - **LinkedIn:** [Joel Morales Gutiérrez](https://www.linkedin.com/in/joel-morales-guti%C3%A9rrez-5772a3394/)
-- **Indeed:** [Perfil en Indeed](https://profile.indeed.com/?hl=es_MX&co=MX&from=gnav-homepage)
 
 ### Contribuciones
 
